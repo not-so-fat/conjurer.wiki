@@ -1,10 +1,37 @@
-# eda
+# Motivation of eda module
 
-## Method (or Class) list
-### To load CSV files
+`eda.read_csv(buffer_or_filepath, **kwargs)`
+---
 
-- `eda.read_csv(buffer_or_filepath, **kwargs)`
-- `eda.DfDictLoader(df_list)`
+To use conjurer module, you need to load data as pandas.DataFrame. However when you load CSV file with `pandas.read_csv`, there are several issues;
+- When integer column has null, it is considered as `float64` (but it can be `Int64` not to lose the information it is integer)
+- Data type for timestamp columns is not inferred
+- Multiple dtypes could exist in a column (e.g. the example in https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.errors.DtypeWarning.html)
+
+`eda.DfDictLoader(df_list)`
+---
+
+To run feature generation in test data set, each input data frame should have the same dtype. This module help you to load all the file as the same dtype.
+
+```
+df_dict_training = {
+    "target": eda.read_csv("training.csv"),
+    "a1": eda.read_csv("a1_training.csv"),
+    "a2": eda.read_csv("a2_training.csv")
+}
+...
+# Instantiate DfDictLoader with df_dict used in training
+loader = eda.DfDictLoader(df_dict_training)
+# Prepare dict of filepath for test data set (keys should be the same)
+file_path_dict = {
+    "target": "test.csv",
+    "a1": "a1_test.csv",
+    "a2": "a2_test.csv"
+}
+# Load dict of pandas.DataFrame as the same dtypes as training
+df_dict_validation = loader.load(file_path_dict)
+```
+
 
 ### To check data
 
@@ -19,10 +46,5 @@
 - `eda.plot_scatter(xarray, yarray, xname=None, yname=None, mode="markers", same_scale=False, xerror=None, yerror=None, layout={})`
 - `eda.plot_scatter_multiple(xarray_list, yarray_list, xname=None, yname=None, name_list=None, mode="markers", same_scale=False, layout={}`
 
-## Background of module
 
-To use conjurer module, you need to load data as pandas.DataFrame. However when you load CSV file with `pandas.read_csv`, there are several issues;
-- When integer column has null, it is considered as `float64` (but it can be `Int64` not to lose the information it is integer)
-- Data type for timestamp columns is not inferred
-- Multiple dtypes could exist in a column (e.g. the example in https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.errors.DtypeWarning.html)
 
