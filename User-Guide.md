@@ -32,4 +32,12 @@ To load CSV file as pandas.DataFrame, most popular method could be `pandas.read_
 df = eda.read_csv("sample.csv")
 ```
 
+### Get Basic Statistics
+
+We often want to get basic statistics for prepared data set at first. You could use `pandas.DataFrame.describe` but we add ``
+
+```
+stats_df = eda.check_stats(df)
+```
+
 ### Visualize Data
