@@ -34,10 +34,16 @@ df = eda.read_csv("sample.csv")
 
 ### Get Basic Statistics
 
-We often want to get basic statistics for prepared data set at first. You could use `pandas.DataFrame.describe` but we add ``
+We often want to get basic statistics for prepared data set at first. You could use `pandas.DataFrame.describe`, we added some stats & plot histograms for each column.
 
 ```
 stats_df = eda.check_stats(df)
 ```
 
+
 ### Visualize Data
+
+### Feature Engineering (Under Development)
+T.B.A.
+
+### Machine Learning
