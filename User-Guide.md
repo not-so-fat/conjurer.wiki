@@ -55,12 +55,25 @@ Note: These methods takes `numpy.array`.
 ### Feature Engineering (Under Development)
 T.B.A.
 
-### Tune Hyper-parameters for Machine Learning
+### Machine Learning
 
-You can tune hyper parameter for machine learning in automated manner.
+#### Use pandas interfaced RandomizedSearchCV / GridSearchCV for hyper parameters tuning
 
 ```
-model = ml.tune_cv("lightgbm", "cl", df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
+from sklearn import linear_model
+
+cv = ml.RandomizedSearchCV(linear_model, ...)
+model = cv.fit_cv_pandas(input_df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
+model.predict(input_df)
+```
+
+#### Tune Hyper-parameters for Machine Learning
+
+For lightgbm, xgboost, linear_model, random_forest, we prepared CV object with default hyper parameters search space.
+
+```
+cv = ml.get_default_cv("lightgbm", "cl")
+model = cv.fit_cv_pandas(df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
 ```
 
 ### Analyze Hyper Parameter Tuning Result
@@ -68,6 +81,6 @@ model = ml.tune_cv("lightgbm", "cl", df, target_column="y", feature_columns=["x{
 You can confirm how hyper parameter worked in validation data set in tuning.
 
 ```
-analyzer = ml.CVAnalyzer(model.pipeline)
+analyzer = ml.CVAnalyzer(cv_obj)  # ml.CVAnalyzer(model.pipeline) also works
 analyzer.plot_by_param_all()
 ```
