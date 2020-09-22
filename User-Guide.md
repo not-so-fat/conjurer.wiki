@@ -76,7 +76,7 @@ cv = ml.get_default_cv("lightgbm", "cl")
 model = cv.fit_cv_pandas(df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
 ```
 
-### Analyze Hyper Parameter Tuning Result
+#### Analyze Hyper Parameter Tuning Result
 
 You can confirm how hyper parameter worked in validation data set in tuning.
 
