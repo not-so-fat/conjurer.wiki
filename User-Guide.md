@@ -64,6 +64,7 @@ For lightgbm, xgboost, linear_model, random_forest, we prepared CV object with d
 ```
 cv = ml.get_default_cv("lightgbm", "cl")
 model = cv.fit_cv_pandas(df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
+model.predict(df)
 ```
 
 
@@ -74,8 +75,8 @@ You can also use RandomizedSearchCV / GridSearchCV with pandas interface, with t
 from sklearn import linear_model
 
 cv = ml.RandomizedSearchCV(linear_model.LogisticRegression(), ...)
-model = cv.fit_cv_pandas(input_df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
-model.predict(input_df)
+model = cv.fit_cv_pandas(df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
+model.predict(df)
 ```
 
 
