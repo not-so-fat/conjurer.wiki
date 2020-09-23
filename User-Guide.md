@@ -85,6 +85,6 @@ model.predict(df)
 You can confirm how hyper parameter worked in validation data set in tuning.
 
 ```
-analyzer = ml.CVAnalyzer(cv_obj)  # ml.CVAnalyzer(model.estimator) also works
+analyzer = ml.CVAnalyzer(cv)  # ml.CVAnalyzer(model.estimator) also works
 analyzer.plot_by_param_all()
 ```
