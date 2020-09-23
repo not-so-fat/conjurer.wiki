@@ -57,7 +57,7 @@ T.B.A.
 
 ### Machine Learning
 
-#### Get default RandomizedSearchCV / GridSearchCV for machine learning models
+#### Get default RandomizedSearchCV / GridSearchCV to tune the machine learning models
 
 For lightgbm, xgboost, linear_model, random_forest, we prepared CV object with default hyper parameters search space.
 
@@ -67,7 +67,7 @@ model = cv.fit_cv_pandas(df, target_column="y", feature_columns=["x{}".format(i)
 ```
 
 
-#### Use pandas interfaced RandomizedSearchCV / GridSearchCV for hyper parameters tuning
+#### Or to tune machine learning models in your way by using pandas interfaced RandomizedSearchCV / GridSearchCV
 
 You can also use RandomizedSearchCV / GridSearchCV with pandas interface, with these you can customize hyper parameter tuning.
 ```
@@ -79,7 +79,7 @@ model.predict(input_df)
 ```
 
 
-#### Analyze Hyper Parameter Tuning Result
+#### Analyze hyper-parameters tuning results
 
 You can confirm how hyper parameter worked in validation data set in tuning.
 
