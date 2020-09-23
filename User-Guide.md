@@ -57,17 +57,7 @@ T.B.A.
 
 ### Machine Learning
 
-#### Use pandas interfaced RandomizedSearchCV / GridSearchCV for hyper parameters tuning
-
-```
-from sklearn import linear_model
-
-cv = ml.RandomizedSearchCV(linear_model, ...)
-model = cv.fit_cv_pandas(input_df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
-model.predict(input_df)
-```
-
-#### Tune Hyper-parameters for Machine Learning
+#### Get default RandomizedSearchCV / GridSearchCV for machine learning models
 
 For lightgbm, xgboost, linear_model, random_forest, we prepared CV object with default hyper parameters search space.
 
@@ -75,6 +65,19 @@ For lightgbm, xgboost, linear_model, random_forest, we prepared CV object with d
 cv = ml.get_default_cv("lightgbm", "cl")
 model = cv.fit_cv_pandas(df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
 ```
+
+
+#### Use pandas interfaced RandomizedSearchCV / GridSearchCV for hyper parameters tuning
+
+You can also use RandomizedSearchCV / GridSearchCV with pandas interface, with these you can customize hyper parameter tuning.
+```
+from sklearn import linear_model
+
+cv = ml.RandomizedSearchCV(linear_model.LogisticRegression(), ...)
+model = cv.fit_cv_pandas(input_df, target_column="y", feature_columns=["x{}".format(i) for i in range(100)], n_fold=3)
+model.predict(input_df)
+```
+
 
 #### Analyze Hyper Parameter Tuning Result
 
